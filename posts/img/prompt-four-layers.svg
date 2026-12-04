@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+<title id="title">AI 답변을 바꾸는 네 가지 조건</title><desc id="desc">지시, 맥락, 도구, 루프를 분리하고 같은 기준으로 하나씩 비교하는 흐름</desc>
+<rect width="1200" height="430" rx="28" fill="#f5f3ff"/><text x="65" y="75" font-family="Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#332e61">답이 어긋났을 때, 문장만 고치지 않기</text>
+<g font-family="Malgun Gothic, sans-serif"><g fill="#fff" stroke="#dedaf5" stroke-width="2"><rect x="55" y="115" width="245" height="195" rx="22"/><rect x="335" y="115" width="245" height="195" rx="22"/><rect x="615" y="115" width="245" height="195" rx="22"/><rect x="895" y="115" width="245" height="195" rx="22"/></g>
+<g fill="#7659cc" font-size="20" font-weight="700"><text x="80" y="158">01 · 지시</text><text x="360" y="158">02 · 맥락</text><text x="640" y="158">03 · 도구</text><text x="920" y="158">04 · 루프</text></g>
+<g fill="#25243a" font-size="25" font-weight="700"><text x="80" y="208">무엇을 할까?</text><text x="360" y="208">무엇을 읽을까?</text><text x="640" y="208">무엇을 쓸까?</text><text x="920" y="208">어떻게 확인할까?</text></g>
+<g fill="#66647a" font-size="18"><text x="80" y="257">목표 · 형식 · 제약</text><text x="360" y="257">정책 · 이력 · 예시</text><text x="640" y="257">조회 · 계산 · 검색</text><text x="920" y="257">실행 · 검사 · 수정</text></g>
+<rect x="55" y="340" width="1085" height="55" rx="14" fill="#332e61"/><text x="600" y="375" text-anchor="middle" fill="#fff" font-size="20">같은 질문과 기준으로, 한 번에 한 조건씩 비교해요</text></g></svg>

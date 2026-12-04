@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+<title id="title">안내판 실습의 두 비교 조건</title><desc id="desc">원본과 안내판만 뺀 복사본에 같은 요청을 보내 파일 읽기와 규칙 준수를 따로 측정함</desc>
+<rect width="1200" height="480" rx="28" fill="#f4f7fd"/><g font-family="Malgun Gothic, sans-serif"><text x="60" y="68" fill="#223153" font-size="32" font-weight="700">안내판이 있으면 무엇이 달라졌을까?</text>
+<rect x="65" y="100" width="485" height="245" rx="22" fill="#fff" stroke="#b6caef" stroke-width="2"/><rect x="650" y="100" width="485" height="245" rx="22" fill="#fff" stroke="#d4dbea" stroke-width="2"/>
+<text x="95" y="150" fill="#3368c6" font-size="25" font-weight="700">원본 · 안내판 있음</text><text x="680" y="150" fill="#576781" font-size="25" font-weight="700">복사본 · 안내판 없음</text>
+<g font-size="21" fill="#26354b"><text x="95" y="198">CLAUDE.md + rules/</text><text x="680" y="198">rules/는 동일하게 유지</text><text x="95" y="242">관련 요청 4개 · 무관 요청 1개</text><text x="680" y="242">같은 문장 5개를 다시 요청</text><text x="95" y="292">읽기 4/4 · 준수 4/4</text><text x="680" y="292">읽기 3/4 · 준수 2/4</text></g>
+<rect x="65" y="375" width="1070" height="65" rx="16" fill="#dfe9ff"/><text x="600" y="405" text-anchor="middle" font-size="19" font-weight="700" fill="#254477">파일 읽기와 규칙 준수는 별도 판정 · 각 요청 1회 관찰</text><text x="600" y="429" text-anchor="middle" font-size="15" fill="#506486">1차 시험은 안내판 미탑재가 확인되어 무효 처리했고, 그림은 최종 2차 기록을 요약했어요.</text></g></svg>
