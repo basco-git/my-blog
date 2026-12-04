@@ -185,6 +185,12 @@ article th, article td {
 article th { color: var(--muted); font-weight: 600; }
 article td:first-child { white-space: nowrap; }
 
+@media (max-width: 620px) {
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article td:first-child { white-space: normal; }
+  article th, article td { overflow-wrap: anywhere; }
+}
+
 .emoji-line {
   text-align: center;
   font-size: 48px;
