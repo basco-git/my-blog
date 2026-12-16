@@ -197,8 +197,11 @@ Gemini 무료 키라 분당 한도(429)에 걸렸어요. 첫 번째(F3)는 연�
 
 실제 Gemini로 E003(권고사직인데 코드 11) 이벤트를 보내자 코드 불일치를 찾아 담당자 질문에서 멈췄고(5.2초), 시연 버튼으로 보낸 E006 이벤트는 승인 대기에서 멈췄어요(7.1초).
 
-![웹훅으로 자동 시작된 실행이 승인 대기에서 멈춘 화면](https://basco-git.github.io/my-blog/posts/img/offboarding-webhook.jpg)
-*실제 실행 화면이에요(가상 직원 E006). "웹훅(시연)" 꼬리표와 DC 미납 부담금 경고가 보여요.*
+![웹훅으로 자동 시작된 E003 실행이 상실사유 코드 불일치를 찾아 담당자 질문에서 멈춘 화면](https://basco-git.github.io/my-blog/posts/img/offboarding-webhook-e003.jpg)
+*실제 실행 화면이에요(가상 직원 E003). "웹훅" 꼬리표와 함께, 경영상 권고사직의 기대 코드 23과 입력 코드 11이 달라 어느 코드로 확정할지 묻고 있어요.*
+
+![웹훅으로 자동 시작된 E006 실행이 승인 대기에서 멈춘 화면](https://basco-git.github.io/my-blog/posts/img/offboarding-webhook.jpg)
+*실제 실행 화면이에요(가상 직원 E006). "웹훅(시연)" 꼬리표와 DC 미납 부담금 경고가 보이고, 반영될 변경 값은 승인 전이라 아직 대기 중이에요. 두 화면 모두 오른쪽의 실행 수치·단계별 소요 시간·실행 로그 열은 빼고 찍었어요.*
 
 같은 조회·계산 도구 6개는 MCP 서버로도 열었어요. 반영과 문서 생성 도구는 일부러 빼고요. MCP 클라이언트에는 승인 단계가 없으니까요. 서비스는 [Render 무료 서버](https://offboarding-agent-5096.onrender.com)에 배포해서 과제로 제출했어요(무료 서버라 첫 접속은 30~60초 걸리고, 꺼져 있으면 접속이 안 될 수 있어요). 하네스 정의 파일, 평가 결과, 실패 사례 기록은 [과제 폴더](https://github.com/basco-git/aiffel-work/tree/main/my-domain-workflow)에 함께 올렸어요.
 
