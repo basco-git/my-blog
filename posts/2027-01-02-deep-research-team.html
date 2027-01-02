@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[아이펠 AI에이전트 부트캠프] 딥리서치 에이전트, AI 넷이 혼자보다 나을까? 🔎 · AI 도전 일지</title>
+  <meta name="description" content="직무를 나라별로 나눠 조사하는 에이전트 팀을 만들고 혼자 하는 AI와 비교했어요. 안 끝나던 문제를 고친 과정과 동료 리뷰에서 받은 숙제까지 담았어요.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="../">AI 도전<span> 일지</span></a>
+      <nav>
+        <a href="../">글 목록</a>
+        <a href="https://github.com/basco-git/my-blog">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="meta">
+        <time datetime="2027-01-02">2027년 1월 2일</time>
+        <span class="tag">아이펠</span>
+        <span class="tag">AI에이전트</span>
+        <span class="tag">딥리서치</span>
+        <span class="tag">프로젝트 회고</span>
+      </div>
+      <h1>[아이펠 AI에이전트 부트캠프] 딥리서치 에이전트, AI 넷이 혼자보다 나을까? 🔎</h1>
+
+      <!-- 본문은 같은 이름의 .md(Velog용)와 내용·구조를 맞춘다 -->
+      <p class="emoji-line">🧑‍💼 ➡️ 🔎 ➡️ ✅ ➡️ 📑</p>
+      <p>직무명만 넣으면 AI 팀이 나라별로 나눠 조사해서 직무기술표로 정리해 주는 에이전트를 만들었어요. 여기서 확인하고 싶었던 건 이거예요. <strong>AI 넷이 나눠서 조사하면 혼자 하는 것보다 정말 나을까?</strong> 🤔</p>
+      <table>
+        <thead><tr><th>한눈에 보기</th><th>글로벌 직무·역량 딥리서치 에이전트 팀</th></tr></thead>
+        <tbody>
+          <tr><td>만든 날</td><td>2026년 12월 30일 (하루)</td></tr>
+          <tr><td>하는 일</td><td>직무를 나라·기업 규모별로 나눠 조사하고 하나의 직무기술표로 정리</td></tr>
+          <tr><td>내 역할</td><td>주제와 입력 방식 결정, 여러 직무 비교 기능 제안, 직접 써 보고 속도·멈춤 문제 지적</td></tr>
+          <tr><td>사용 도구</td><td>Antigravity CLI, LangGraph, <code>gpt-4o</code>, <code>gpt-4o-mini</code>, Tavily 검색, Streamlit</td></tr>
+          <tr><td>결과</td><td>팀이 혼자보다 3~4배 느렸고, 구조를 바꾼 뒤에는 약 2~3배로 줄어듦</td></tr>
+          <tr><td>동료 리뷰</td><td>질문 1개 답변, 제안 3개 중 1개 반영 (비교 실험 다시 하기)</td></tr>
+        </tbody>
+      </table>
+      <h2>시작한 이유 🎯</h2>
+      <h3>왜 직무 조사였나</h3>
+      <p>글로벌 기업에서 새로 만들어지는 직군은 국내에서 직무 정의를 확인하기가 어려워요. HR 실무를 하면서 직접 느낀 부분이에요. 채용공고를 쓰려면 이 직무가 무슨 일을 하는지, 어떤 역량이 필요한지부터 알아야 하는데 국내 자료만으로는 잘 안 나와요.</p>
+      <p>해외 자료를 찾아도 미국은 O*NET, 유럽은 ESCO, 한국은 NCS로 기준이 다 달라요. 그래서 나라별로 찾아서 <strong>한 기준으로 맞춰 주는 도구</strong>가 있으면 좋겠다고 생각했어요.</p>
+      <h3>왜 AI 팀으로 만들었나</h3>
+      <p>검색 한두 번이면 나오는 주제는 AI 하나로 충분해요. 나라별로 따로 찾고, 점검하고, 합쳐야 하는 일이라서 수업에서 배운 오케스트레이션(팀장이 일을 나누고 팀원이 동시에 하는 방식)을 쓸 이유가 있었어요.</p>
+      <figure><img src="img/deepresearch-flow.png" alt="팀장이 일을 네 나라로 나누고, 팀원이 동시에 조사하고, 코드가 점검해 걸린 팀원만 다시 시킨 뒤 하나의 표로 종합하는 흐름" loading="lazy"><figcaption>과제 코드의 흐름을 직접 그린 도식이에요. 입력에 따라 팀원은 1명에서 4명까지 달라져요.</figcaption></figure>
+      <h2>진행 과정 🧭</h2>
+      <h3>중점적으로 한 것, 그리고 왜</h3>
+      <table>
+        <thead><tr><th>중점</th><th>왜</th></tr></thead>
+        <tbody>
+          <tr><td><strong>직무만 골라도 결과가 나오게 하기</strong></td><td>질문을 잘 써야만 결과가 나오면 실무자가 쓰기 어려우니까</td></tr>
+          <tr><td>여러 직무와 연차를 한 번에 비교하기</td><td>HR 담당자는 직무 하나만 보는 일이 드무니까</td></tr>
+          <tr><td>점검을 AI 느낌이 아니라 코드로 하기</td><td>없는 출처를 지어내면 직무기술표를 믿을 수 없으니까</td></tr>
+          <tr><td>혼자 하는 AI와 비교하기</td><td>팀으로 만들 가치가 있는지 숫자로 확인해야 하니까</td></tr>
+        </tbody>
+      </table>
+      <p>첫 결과물을 보고 제가 제일 먼저 한 말이 이거였어요.</p>
+      <blockquote>
+        <p>뭔가 질문(프롬프트)를 잘 써야 데이터가 나올 것 같은데 단순 직무만 넣어도 이정도 결과가 나올지 의문.</p>
+      </blockquote>
+      <p>그래서 긴 문장 대신 직무명을 넣고 비교할 나라를 고르면 질문은 알아서 만들어지게 바꿨어요.</p>
+      <figure><img src="img/deepresearch-input.png" alt="직무명과 연차를 넣고 비교할 나라를 고르면 바로 실행할 수 있는 입력 화면" loading="lazy"><figcaption>실제 데모 화면의 일부예요. 그 뒤로 비교 방식을 여러 개 고를 수 있게 하고, 직무 목록도 64개로 늘렸어요.</figcaption></figure>
+      <p>점검은 코드가 해요. 항목이 비었거나 검색 결과에 없는 주소를 적으면 그 팀원만 한 번 더 시켜요.</p>
+      <pre><code># hr-job-research-agent/graph.py 발췌·축약
+unverified_cited = [u for u in cited if u not in found]   # 검색 결과에 없던 주소
+if len(set(verified_cited)) &lt; 2:
+    issues.append("검증된 인용 출처 부족")
+if unverified_cited:
+    issues.append(f"검색 결과에 없는 미검증 URL {len(unverified_cited)}건 포함")</code></pre>
+      <figure><img src="img/deepresearch-timeline.png" alt="네 명이 동시에 조사하고, 미국 담당만 점검에 걸려 다시 조사한 실행 타임라인" loading="lazy"><figcaption>실제 데모 화면의 일부예요. HRBP(사업부 담당 HR) 직무를 조사할 때 미국 담당이 검색 결과에 없는 주소를 적어서 다시 조사했어요.</figcaption></figure>
+      <h3>문제 1. 팀이 더 느리고 토큰도 더 썼어요</h3>
+      <p>같은 직무를 혼자 하는 AI에게도 시켜 봤어요. 검색 횟수도 팀이 쓴 만큼 똑같이 허락했고요.</p>
+      <figure><img src="img/deepresearch-cost.png" alt="입력 3종에서 팀과 단일 에이전트의 시간과 토큰을 비교한 막대그래프. 모두 팀이 더 많이 썼다" loading="lazy"><figcaption>과제의 비교 결과로 직접 그린 그래프예요. 입력마다 두 번 돌린 평균이고, 아래 문제 2에서 구조를 바꾸기 전에 잰 값이에요.</figcaption></figure>
+      <p>시간은 3~4배, 토큰은 약 2~6배였어요. 그럼 결과는 더 좋았을까요?</p>
+      <table>
+        <thead><tr><th>비교한 것</th><th>팀</th><th>혼자</th></tr></thead>
+        <tbody>
+          <tr><td>직무 하나, 나라 하나</td><td>출처 3개</td><td>출처 1개, <strong>4배 빠름</strong></td></tr>
+          <tr><td>여러 나라·규모 비교</td><td>출처 6~8개, 일본 경력 기준 같은 <strong>나라별 내용이 구체적</strong></td><td>출처 7~9개</td></tr>
+          <tr><td>표 형식</td><td>정해진 형식으로 나옴</td><td>한 번은 표의 칸이 밀림</td></tr>
+          <tr><td>필수 항목 점수</td><td>6점 만점</td><td>6점 만점</td></tr>
+        </tbody>
+      </table>
+      <p><strong>정리하면</strong> 단순한 직무는 혼자가 나아요. 여러 나라를 비교할 때는 팀이 더 구체적이었지만, 점수로는 차이를 보여 주지 못했어요. 이 부분은 리뷰에서도 지적받았어요.</p>
+      <p>팀원들이 찾은 출처 21개 중 3개만 마지막 표에 남은 적도 있어요. 합치는 단계에서 빠진 거라, 나라마다 출처를 최소 2개는 남기도록 지시를 고쳤어요.</p>
+      <h3>문제 2. 돌고는 있는데 결과가 안 나왔어요</h3>
+      <p>여러 직무를 한꺼번에 체크해서 돌려 봤어요. 처음엔 너무 느려서 속도를 개선해 달라고 했고, 고친 뒤에 다시 돌렸는데도 안 끝났어요.</p>
+      <blockquote>
+        <p>지금 돌고는 있는데 결과가 안나와..</p>
+      </blockquote>
+      <p>원인은 팀원 AI가 검색을 그만두지 못하는 거였어요. 검색 한도를 넘었다는 답을 받으면 멈춰야 하는데, 다시 검색하고 또 거절당하는 걸 반복하고 있었어요. "한도에 걸리면 그만 검색해"라고 지시를 넣어도 마찬가지였어요.</p>
+      <figure><img src="img/deepresearch-loop.png" alt="바꾸기 전에는 검색 한도에 걸려도 다시 검색을 반복하고, 바꾼 뒤에는 검색어 만들기, 검색, 원고 쓰기를 한 번씩만 하는 구조" loading="lazy"><figcaption>과제 코드와 기록을 바탕으로 직접 그린 도식이에요.</figcaption></figure>
+      <p>그래서 AI가 스스로 판단해서 반복하는 부분을 없애고 순서를 고정했어요. 4개 직무를 4개 관점으로 조사하는 제일 무거운 조건도 23.5초에 끝났어요.</p>
+      <blockquote>
+        <p>오 이제 된다</p>
+      </blockquote>
+      <h3>문제 3. "미검증 0건"인데 공식 출처가 없었어요</h3>
+      <p>이건 이 글을 쓰려고 AI에게 결과물을 다시 확인하게 했다가 나온 거예요. 팀이 만든 HRBP 비교표에는 미국(O*NET), 유럽(ESCO), 한국(NCS)이라고 적혀 있어요. 그런데 인용한 출처 9개의 주소를 보니 그 공식 사이트가 하나도 없었어요.</p>
+      <figure><img src="img/deepresearch-label.png" alt="표에는 O*NET, ESCO, NCS라고 적혀 있지만 실제 인용한 9개 출처에는 공식 사이트가 0개인 그림" loading="lazy"><figcaption>저장된 팀 보고서 한 건을 확인해 직접 그린 도식이에요.</figcaption></figure>
+      <p>점검 코드는 "검색 결과에 있던 주소인가"만 봤어요. 그 주소가 O*NET이 맞는지는 안 봤고요. 같은 조건에서 혼자 한 AI는 세 곳의 공식 사이트를 다 인용했어요. 각각 한 건씩만 비교한 거라 혼자가 항상 낫다고 할 수는 없지만, 점검 기준에 빠진 게 있다는 건 확실해요. 리뷰를 받고 다시 돌린 보고서에서도 팀은 9개 중 0개였어요. <strong>아직 고치지 않았고, 다음에 제일 먼저 할 일이에요.</strong></p>
+      <h3>동료 리뷰에서 받은 피드백</h3>
+      <p>리뷰어가 커밋 기록까지 보고 꼼꼼하게 남겨 줬어요.</p>
+      <table>
+        <thead><tr><th>받은 피드백</th><th>제 답과 조치</th><th>반영</th></tr></thead>
+        <tbody>
+          <tr><td>❓ 비교표 숫자는 구조를 바꾸기 전에 잰 값인가? 지금 구조로 재면 차이가 얼마나 줄까?</td><td>바꾸기 전 값이 맞다고 답함. 토큰 차이가 줄 거라는 예상도 적었지만 직접 잰 값은 아님</td><td>✅ 답변</td></tr>
+          <tr><td>🔧 바뀐 구조로 비교 실험을 다시 돌려 표를 맞추면 좋겠다</td><td>같은 조건으로 다시 실험함. 결과는 아래 그래프</td><td>✅ 반영</td></tr>
+          <tr><td>🔧 점수가 모두 만점이라 팀과 혼자의 차이를 못 보여 준다. 나라별 차이를 몇 개 찾았는지 같은 기준이 필요하다</td><td>맞는 지적. 항목이 있는지만 보고 내용은 안 봄</td><td>⏳ 아직</td></tr>
+          <tr><td>🔧 검색이 실패해도 "출처 부족"으로만 보인다. 실패한 횟수를 남기면 좋겠다</td><td>코드를 보니 실패하면 빈 결과로 넘기고 있음. 다시 실험할 때 따로 세어 보니 검색 88번 중 실패는 0번</td><td>⏳ 코드는 아직</td></tr>
+          <tr><td>👍 혼자가 더 빠르고 싸다는 불리한 결과도 그대로 적은 점</td><td>비교한 이유가 그거라서 그대로 적음</td><td>-</td></tr>
+          <tr><td>👍 저장된 결과를 누구나 볼 수 있는 데모와 호출 횟수 제한</td><td>외부 데모는 제 API 키를 쓰기 때문에 시간당 5회로 제한함</td><td>-</td></tr>
+        </tbody>
+      </table>
+      <p>리뷰 답변에는 예상만 적어 뒀는데, 이 글을 쓰면서 실제로 다시 돌려 봤어요.</p>
+      <figure><img src="img/deepresearch-rerun.png" alt="구조를 바꾸기 전 팀, 바꾼 뒤 팀, 혼자 하는 AI의 시간과 토큰 비교. HRBP 조사는 팀의 시간이 41.1초에서 18.2초로 줄었고, 주니어 백엔드는 팀의 토큰이 15,501개에서 21,334개로 늘었다" loading="lazy"><figcaption>2027년 1월 2일에 다시 돌린 결과로 직접 그린 그래프예요. 입력마다 두 번씩만 돌려서 값은 달라질 수 있어요.</figcaption></figure>
+      <table>
+        <thead><tr><th>HRBP 4개 권역 비교</th><th>답변에 적은 예상</th><th>실제로 잰 값</th></tr></thead>
+        <tbody>
+          <tr><td>팀의 시간</td><td>35~45% 줄어듦</td><td><strong>56% 줄어듦</strong></td></tr>
+          <tr><td>팀의 토큰</td><td>55~70% 줄어듦</td><td>51% 줄어듦</td></tr>
+          <tr><td>혼자와의 토큰 차이</td><td>1.6~2.4배</td><td>2.7배</td></tr>
+        </tbody>
+      </table>
+      <p>시간은 예상보다 더 줄었고, 토큰은 예상만큼 안 줄었어요. 그리고 생각 못 한 결과도 있었어요. 직무 하나만 조사할 때는 <strong>토큰이 평균 38% 늘었어요.</strong> 두 번 중 한 번이 출처 부족으로 점검에 걸려 다시 조사했거든요(27,598개). 안 걸린 한 번은 15,070개로 예전과 비슷했고요. 검색은 평균 1.5번에서 6번으로 늘었는데, 간단한 직무에서는 그만큼 좋아진 게 안 보였어요.</p>
+      <p>다시 재도 혼자가 더 빠르고, 필수 항목 점수는 여전히 모두 만점이었어요. 제가 확인한 건 "빠진 게 없나"였고, 리뷰어가 물어본 건 "그래서 뭐가 더 좋아졌나"였어요. 이건 채점 기준을 바꿔야 답할 수 있어요.</p>
+      <h2>배운 점 🌱</h2>
+      <p>팀으로 만든다고 무조건 좋아지는 건 아니었어요. 나눌 이유가 있는 일에만 팀을 써야 해요. 그리고 나누는 것보다 <strong>합치는 단계가 더 중요하더라고요.</strong> 출처가 빠진 것도, 이름과 출처가 안 맞은 것도 마지막에 합친 표에서 나왔어요.</p>
+      <table>
+        <thead><tr><th>회고</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>👍 Keep</td><td>혼자 하는 AI와 비교하기, 직접 무거운 조건으로 돌려 보기</td></tr>
+          <tr><td>🤔 Problem</td><td>모두 만점인 채점 기준, 주소가 있는지만 본 점검</td></tr>
+          <tr><td>🚀 Try</td><td>채점 기준을 만들 때 "이걸로 차이가 보이나?"부터 확인하기</td></tr>
+        </tbody>
+      </table>
+      <h2>다음에 할 일 🚀</h2>
+      <ol><li>O*NET, ESCO, NCS라고 적으려면 그 공식 사이트 주소가 있어야 통과되게 하기</li><li>간단한 직무는 검색 횟수를 줄여서 비교해 보기</li><li>나라별 차이를 몇 개 찾았는지 채점에 넣기 (리뷰 반영)</li><li>검색 실패 횟수를 기록에 남기기 (리뷰 반영)</li></ol>
+      <h3>이 경험을 어디에 쓸까</h3>
+      <p>직무기술서는 채용, 평가, 보상에 다 쓰여요. 처음 기준이 잘못되면 뒤에도 계속 영향을 줘요. 그래서 회사에서 쓰려면 표가 잘 나오는 것보다 어디서 가져온 내용인지 확인되는 게 먼저예요. 저는 이런 도구를 직접 만드는 HR 담당자로 회사의 HR AX(AI 전환)를 이끌고 싶어요.</p>
+      <h3>마무리 🌱</h3>
+      <p>AI 넷이 나눠서 조사하면 혼자보다 나을까? 지금까지 결과로는 <strong>직무 하나면 혼자, 여러 나라를 비교하면 팀</strong>이에요. 구조를 바꿔서 차이는 줄였지만 혼자가 빠른 건 그대로예요. 팀이 더 낫다는 걸 숫자로 보여 주는 건 아직 못 했어요. 채점 기준부터 바꿔서 다시 확인해 볼게요.</p>
+      <p><em>To be continued… 🏃💨</em></p>
+
+      <a class="back" href="../">← 글 목록으로</a>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 AI 도전 일지 · GitHub Pages로 배포</div>
+  </footer>
+</body>
+</html>
